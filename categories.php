@@ -30,6 +30,13 @@ require __DIR__ . '/header.php';
 <td>
     <a href="category_form.php?id=<?= $row['id'] ?>"
        class="btn btn-sm btn-warning">Edit</a>
+
+    <form method="post" action="category_delete.php" class="d-inline">
+        <input type="hidden" name="id" value="<?= $row['id'] ?>">
+        <button type="submit" class="btn btn-sm btn-danger">
+            Delete
+        </button>
+    </form>
 </td>
     </tr>
     <?php endforeach; ?>
