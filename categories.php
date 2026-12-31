@@ -2,6 +2,14 @@
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/helpers.php';
 
+$messages = [
+    'saved' => 'Kategori berjaya disimpan.',
+    'deleted' => 'Kategori berjaya dipadam.',
+    'in_use' => 'Kategori tidak boleh dipadam kerana masih digunakan oleh peralatan.'
+];
+
+$status = $_GET['status'] ?? '';
+
 $rows = $pdo->query(
     'SELECT id, name FROM categories ORDER BY name ASC'
 )->fetchAll();
@@ -11,6 +19,11 @@ require __DIR__ . '/header.php';
 ?>
 
 <h2>Senarai Kategori</h2>
+<?php if (isset($messages[$status])): ?>
+    <div class="alert alert-info">
+        <?= escape($messages[$status]) ?>
+    </div>
+<?php endif; ?>
 
 <a href="category_form.php" class="btn btn-primary mb-3">
     Add New Category

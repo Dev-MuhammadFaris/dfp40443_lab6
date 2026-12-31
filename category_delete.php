@@ -15,7 +15,9 @@ if ($id) {
         );
         $stmt->execute([$id]);
 
-        redirectTo('categories.php');
+        $stmt->execute([$id]);
+
+redirectTo('categories.php?status=deleted');
     } catch (PDOException $e) {
         redirectTo('categories.php?status=in_use');
     }

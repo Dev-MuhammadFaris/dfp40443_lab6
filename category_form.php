@@ -12,7 +12,7 @@ if ($id) {
     $category = $stmt->fetch();
 
     if (!$category) {
-        redirectTo('categories.php');
+        redirectTo('categories.php?status=saved');
     }
 
     $name = $category['name'];
@@ -39,9 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $stmt->execute([$name]);
 }
 
-redirectTo('categories.php');
-
-            redirectTo('categories.php');
+redirectTo('categories.php?status=saved');
         } catch (PDOException $e) {
             if ($e->errorInfo[1] == 1062) {
                 $errors[] = 'Nama kategori telah digunakan.';
@@ -52,11 +50,10 @@ redirectTo('categories.php');
     }
 }
 
-$title = 'Tambah Kategori';
+$title = $id ? 'Kemas Kini Kategori' : 'Tambah Kategori';
 require __DIR__ . '/header.php';
 ?>
 
-<h2>Tambah Kategori</h2>
 
 <?php foreach ($errors as $error): ?>
     <div class="alert alert-danger">

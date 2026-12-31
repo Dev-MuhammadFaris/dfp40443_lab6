@@ -1,4 +1,3 @@
-
 <?php
 $dbHost = 'localhost';
 $dbPort = '3306';
