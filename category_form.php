@@ -4,6 +4,19 @@ require_once __DIR__ . '/helpers.php';
 
 $errors = [];
 $name = '';
+$id = $_GET['id'] ?? null;
+
+if ($id) {
+    $stmt = $pdo->prepare('SELECT * FROM categories WHERE id = ?');
+    $stmt->execute([$id]);
+    $category = $stmt->fetch();
+
+    if (!$category) {
+        redirectTo('categories.php');
+    }
+
+    $name = $category['name'];
+}
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $name = trim($_POST['name'] ?? '');
@@ -14,10 +27,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (!$errors) {
         try {
-            $stmt = $pdo->prepare(
-                'INSERT INTO categories (name) VALUES (?)'
-            );
-            $stmt->execute([$name]);
+            if ($id) {
+    $stmt = $pdo->prepare(
+        'UPDATE categories SET name = ? WHERE id = ?'
+    );
+    $stmt->execute([$name, $id]);
+} else {
+    $stmt = $pdo->prepare(
+        'INSERT INTO categories (name) VALUES (?)'
+    );
+    $stmt->execute([$name]);
+}
+
+redirectTo('categories.php');
 
             redirectTo('categories.php');
         } catch (PDOException $e) {
